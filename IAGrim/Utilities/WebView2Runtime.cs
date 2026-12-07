@@ -113,13 +113,15 @@ namespace IAGrim.Utilities {
                 "Item Assistant needs the Microsoft Edge WebView2 runtime to display your items, and it is not installed in this Wine prefix.\n\n" +
                 "Download the Evergreen Bootstrapper (MicrosoftEdgeWebview2Setup.exe) from:\n" +
                 DownloadPage + "\n\n" +
-                "On macOS and Linux the installer has configured to install on Windows 7 before it is started, or it fails. Run these first:\n" +
+                "On macOS and Linux the installer, its updater and the runtime must be told they are on Windows 7 before it is started, or it fails or draws a black panel. Run these first:\n" +
                 "    wine reg add \"HKCU\\Software\\Wine\\AppDefaults\\MicrosoftEdgeWebview2Setup.exe\" /v Version /t REG_SZ /d win7 /f\n" +
-                "    wine reg add \"HKCU\\Software\\Wine\\AppDefaults\\MicrosoftEdgeUpdate.exe\" /v Version /t REG_SZ /d win7 /f\n\n" +
-                "Must be installed into the same prefix as Item Assistant. The two commands above have to be run against that same prefix as well.\n\n" +
+                "    wine reg add \"HKCU\\Software\\Wine\\AppDefaults\\MicrosoftEdgeUpdate.exe\" /v Version /t REG_SZ /d win7 /f\n" +
+                "    wine reg add \"HKCU\\Software\\Wine\\AppDefaults\\msedgewebview2.exe\" /v Version /t REG_SZ /d win7 /f\n\n" +
+                "Must be installed into the same prefix as Item Assistant. The three commands above have to be run against that same prefix as well.\n\n" +
                 "If Item Assistant is running in Grim Dawn's own Proton prefix, that is:\n" +
                 "    protontricks -c 'wine reg add \"HKCU\\Software\\Wine\\AppDefaults\\MicrosoftEdgeWebview2Setup.exe\" /v Version /t REG_SZ /d win7 /f' 219990\n" +
                 "    protontricks -c 'wine reg add \"HKCU\\Software\\Wine\\AppDefaults\\MicrosoftEdgeUpdate.exe\" /v Version /t REG_SZ /d win7 /f' 219990\n" +
+                "    protontricks -c 'wine reg add \"HKCU\\Software\\Wine\\AppDefaults\\msedgewebview2.exe\" /v Version /t REG_SZ /d win7 /f' 219990\n" +
                 "    protontricks-launch --appid 219990 MicrosoftEdgeWebview2Setup.exe\n\n" +
                 "Install it, then start Item Assistant again.";
         }
