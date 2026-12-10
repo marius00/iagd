@@ -64,13 +64,19 @@ This is what draws the item list. Get the **Evergreen Bootstrapper** (`Microsoft
 <https://go.microsoft.com/fwlink/p/?LinkId=2124703>.
 
 The bootstrapper checks the Windows version and refuses to install on anything Wine reports by
-default, so tell the prefix to present itself as Windows 7 to the installer and to its updater
-first:
+default, so tell the prefix to present itself as Windows 7 to the installer, to its updater and to
+the WebView2 runtime itself first:
 
 ```bash
 protontricks -c 'wine reg add "HKCU\Software\Wine\AppDefaults\MicrosoftEdgeWebview2Setup.exe" /v Version /t REG_SZ /d win7 /f' 219990
 protontricks -c 'wine reg add "HKCU\Software\Wine\AppDefaults\MicrosoftEdgeUpdate.exe" /v Version /t REG_SZ /d win7 /f' 219990
+protontricks -c 'wine reg add "HKCU\Software\Wine\AppDefaults\msedgewebview2.exe" /v Version /t REG_SZ /d win7 /f' 219990
 ```
+
+All three are needed. The first two make Microsoft serve WebView2 **109.0.1518.140**, the last build for
+Windows 7/8; newer builds start but never draw anything under Wine. The third is for the runtime
+itself: if it sees Windows 10, WebView2 109 uses a way of drawing to the window that Wine does not
+support, and the item list is a solid black panel. The rest of the prefix stays on Windows 10.
 
 Then run it:
 
@@ -79,7 +85,25 @@ protontricks-launch --appid 219990 MicrosoftEdgeWebview2Setup.exe
 ```
 
 Installing WebView2 on the Linux side, or into a different prefix, does not work. It must go into
-this prefix — and so must the two commands above.
+this prefix — and so must the three commands above.
+
+#### If a newer WebView2 is already installed
+
+The bootstrapper will not install 109 over a newer version (its log says *Higher version of Edge is
+already installed*). Uninstall the newer one first. Find its version number:
+
+```bash
+ls "<steam library>/steamapps/compatdata/219990/pfx/drive_c/Program Files (x86)/Microsoft/EdgeWebView/Application/"
+```
+
+Then uninstall it, putting that number in place of `<version>`:
+
+```bash
+protontricks -c 'wine "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\<version>\Installer\setup.exe" --force-uninstall --uninstall --msedgewebview --system-level' 219990
+```
+
+Then run the three commands and the bootstrapper above. The `Application` folder should now show
+`109.0.1518.140`.
 
 ### 3. Item Assistant
 
@@ -171,6 +195,11 @@ WebView2 some other way, it went into the wrong place.
 **The window opens but the item list stays empty.**
 WebView2 is installed but did not start. The error message names its cache folder — delete that
 folder and start Item Assistant again.
+
+**The item list is a solid black panel, or never updates after the first frame.**
+Check the WebView2 version (the `Application` folder in install step 2). Above 109: follow
+*If a newer WebView2 is already installed*. On 109: the `msedgewebview2.exe` command from install
+step 2 is missing — run it and start Item Assistant again; nothing needs reinstalling.
 
 **No loot is captured.**
 Check these lines in the report, in this order:
