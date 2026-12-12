@@ -506,6 +506,10 @@ namespace IAGrim.Database {
 
             queryFragments.Add(query.IsHardcore ? "BI.IsHardcore" : "NOT BI.IsHardcore");
 
+            if (query.HasAscendant) {
+                queryFragments.Add("(TRIM(IFNULL(BI.AscendantAffixNameRecord, '')) != '' OR TRIM(IFNULL(BI.AscendantAffix2hNameRecord, '')) != '')");
+            }
+
             if (query.RecentOnly) {
                 queryFragments.Add($"BI.{BuddyItemsTable.CreatedAt} > :filter_recentOnly");
                 queryParams.Add("filter_recentOnly", DateTime.UtcNow.AddHours(-12).ToTimestamp());

@@ -42,6 +42,11 @@ namespace IAGrim.Database.Dto {
         /// can search e.g. "has a pet bonus AND cold damage (on the player)".
         /// </summary>
         public bool HasPetBonus { get; set; }
+
+        /// <summary>
+        /// Only items with an ascendant affix (AscendantAffixNameRecord / AscendantAffix2hNameRecord).
+        /// </summary>
+        public bool HasAscendant { get; set; }
         public bool IsRetaliation { get; set; }
         public bool DuplicatesOnly { get; set; }
         public string? Mod { get; set; }
@@ -72,7 +77,7 @@ namespace IAGrim.Database.Dto {
                     return false;
                 if (!String.IsNullOrEmpty(Rarity) || Slot != null)
                     return false;
-                if (PetBonuses || HasPetBonus || IsRetaliation || Classes.Count > 0 || SocketedOnly || RecentOnly)
+                if (PetBonuses || HasPetBonus || IsRetaliation || Classes.Count > 0 || SocketedOnly || RecentOnly || HasAscendant)
                     return false;
                 if (WithGrantSkillsOnly || WithSummonerSkillOnly || DuplicatesOnly || PrefixRarity > 0)
                     return false;

@@ -204,6 +204,7 @@ namespace IAGrim.UI.Tabs {
                 SlotInverse = slot?.Inverse ?? false,
                 PetBonuses = filters.PetBonuses,
                 HasPetBonus = filters.HasPetBonus,
+                HasAscendant = filters.HasAscendant,
                 IsRetaliation = filters.IsRetaliation,
                 DuplicatesOnly = filters.DuplicatesOnly,
                 Mod = transferFile.Mod,

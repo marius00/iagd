@@ -34,6 +34,7 @@ namespace IAGrim.UI.Filters {
         public bool DuplicatesOnly => cbDuplicates.Checked;
         public bool PetBonuses => cbPetBonuses.Checked;
         public bool HasPetBonus => cbHasPetBonus.Checked;
+        public bool HasAscendant => cbHasAscendant.Checked;
         public bool RecentOnly => cbRecentOnly.Checked;
         public bool GrantsSkill => cbGrantsSkill.Checked;
         public bool WithSummonerSkillOnly => cbSummonerSkill.Checked;

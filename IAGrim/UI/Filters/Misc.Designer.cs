@@ -44,6 +44,7 @@ namespace IAGrim.UI.Filters {
             this.setbonus = new FirefoxCheckBox();
             this.cbPetBonuses = new FirefoxCheckBox();
             this.cbHasPetBonus = new FirefoxCheckBox();
+            this.cbHasAscendant = new FirefoxCheckBox();
             this.cbMasterySkills = new FirefoxCheckBox();
             this.cbCastspeed = new FirefoxCheckBox();
             this.cbAttackSpeed = new FirefoxCheckBox();
@@ -78,6 +79,7 @@ namespace IAGrim.UI.Filters {
             this.miscPanel.Controls.Add(this.setbonus);
             this.miscPanel.Controls.Add(this.cbPetBonuses);
             this.miscPanel.Controls.Add(this.cbHasPetBonus);
+            this.miscPanel.Controls.Add(this.cbHasAscendant);
             this.miscPanel.Controls.Add(this.cbMasterySkills);
             this.miscPanel.Controls.Add(this.cbCastspeed);
             this.miscPanel.Controls.Add(this.cbAttackSpeed);
@@ -93,7 +95,7 @@ namespace IAGrim.UI.Filters {
             this.miscPanel.Location = new System.Drawing.Point(3, 3);
             this.miscPanel.Name = "miscPanel";
             this.miscPanel.NoRounding = false;
-            this.miscPanel.Size = new System.Drawing.Size(293, 900);
+            this.miscPanel.Size = new System.Drawing.Size(293, 933);
             this.miscPanel.TabIndex = 40;
             this.miscPanel.Tag = "iatag_ui_misc";
             this.miscPanel.Text = "Misc";
@@ -401,6 +403,23 @@ namespace IAGrim.UI.Filters {
             this.cbHasPetBonus.Text = "Has Pet Bonus";
             this.cbHasPetBonus.UseVisualStyleBackColor = true;
             //
+            // cbHasAscendant
+            //
+            this.cbHasAscendant.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.cbHasAscendant.Bold = false;
+            this.cbHasAscendant.EnabledCalc = true;
+            this.cbHasAscendant.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.cbHasAscendant.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(66)))), ((int)(((byte)(78)))), ((int)(((byte)(90)))));
+            this.cbHasAscendant.IsDarkMode = false;
+            this.cbHasAscendant.Location = new System.Drawing.Point(4, 899);
+            this.cbHasAscendant.Name = "cbHasAscendant";
+            this.cbHasAscendant.Size = new System.Drawing.Size(272, 27);
+            this.cbHasAscendant.TabIndex = 26;
+            this.cbHasAscendant.Tag = "iatag_ui_hasascendant";
+            this.cbHasAscendant.Text = "Ascendant";
+            this.cbHasAscendant.UseVisualStyleBackColor = true;
+            //
             // cbMasterySkills
             // 
             this.cbMasterySkills.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -536,7 +555,7 @@ namespace IAGrim.UI.Filters {
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.miscPanel);
             this.Name = "Misc";
-            this.Size = new System.Drawing.Size(299, 917);
+            this.Size = new System.Drawing.Size(299, 950);
             this.Load += new System.EventHandler(this.Misc_Load);
             this.miscPanel.ResumeLayout(false);
             this.ResumeLayout(false);
@@ -554,6 +573,7 @@ namespace IAGrim.UI.Filters {
         private FirefoxCheckBox setbonus;
         private FirefoxCheckBox cbPetBonuses;
         private FirefoxCheckBox cbHasPetBonus;
+        private FirefoxCheckBox cbHasAscendant;
         private FirefoxCheckBox cbMasterySkills;
         private FirefoxCheckBox cbCastspeed;
         private FirefoxCheckBox cbAttackSpeed;

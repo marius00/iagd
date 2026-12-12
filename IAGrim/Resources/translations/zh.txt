@@ -833,3 +833,4 @@ iatag_ui_zipbackup_define=Define
 
 # Missing translations (English defaults)
 iatag_ui_haspetbonus=Has Pet Bonus
+iatag_ui_hasascendant=Ascendant

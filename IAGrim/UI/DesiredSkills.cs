@@ -54,6 +54,7 @@ namespace IAGrim.UI
                 NumericFilters = NumericFilters,
                 PetBonuses = _miscFilter.PetBonuses,
                 HasPetBonus = _miscFilter.HasPetBonus,
+                HasAscendant = _miscFilter.HasAscendant,
                 IsRetaliation = _damageFilter.RetaliationDamage,
                 DuplicatesOnly = _miscFilter.DuplicatesOnly,
                 SocketedOnly = _miscFilter.SocketedOnly,

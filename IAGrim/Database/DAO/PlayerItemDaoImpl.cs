@@ -848,6 +848,10 @@ namespace IAGrim.Database {
                 queryFragments.Add("PI.MateriaRecord is not null and PI.MateriaRecord != ''");
             }
 
+            if (query.HasAscendant) {
+                queryFragments.Add("(TRIM(IFNULL(PI.AscendantAffixNameRecord, '')) != '' OR TRIM(IFNULL(PI.AscendantAffix2hNameRecord, '')) != '')");
+            }
+
             if (query.DuplicatesOnly) {
                 var hcSc = query.IsHardcore ? "IsHardcore" : "NOT IsHardcore";
                 if (string.IsNullOrEmpty(query.Mod)) {
